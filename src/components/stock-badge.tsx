@@ -1,21 +1,19 @@
-export function StockBadge({ stock }: { stock: number }) {
-  if (stock <= 0) {
-    return (
-      <span className="rounded-full bg-stone-200 px-2.5 py-1 text-xs font-semibold text-stone-600">
-        Out of stock
-      </span>
-    );
-  }
-  if (stock <= 5) {
-    return (
-      <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">
-        Only {stock} left
-      </span>
-    );
-  }
+export function StockBadge({ stock, subtle = false }: { stock: number; subtle?: boolean }) {
+  const [dot, text, label] =
+    stock <= 0
+      ? ["bg-muted", "text-muted", "Sold out"]
+      : stock <= 5
+        ? ["bg-clay", "text-clay", `Only ${stock} left`]
+        : ["bg-forest", "text-forest", "In stock"];
+
   return (
-    <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">
-      In stock
+    <span
+      className={`inline-flex items-center gap-1.5 text-xs font-medium ${text} ${
+        subtle ? "" : "rounded-full bg-white/90 px-2.5 py-1 shadow-sm backdrop-blur"
+      }`}
+    >
+      <span className={`h-1.5 w-1.5 rounded-full ${dot}`} aria-hidden />
+      {label}
     </span>
   );
 }

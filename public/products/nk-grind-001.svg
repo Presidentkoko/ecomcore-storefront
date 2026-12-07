@@ -1,10 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <rect width="400" height="400" fill="#ffedd5"/>
-  <ellipse cx="200" cy="345" rx="120" ry="14" fill="#000" opacity=".08"/>
-  
-    <rect x="160" y="170" width="80" height="150" rx="14" fill="#44403c"/>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".12"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="#eee3d6"/>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="345" rx="110" ry="10" fill="#000" opacity=".07"/>
+  <g filter="url(#shadow)">
+    <rect x="160" y="170" width="80" height="150" rx="14" fill="#3b3732"/>
     <rect x="160" y="220" width="80" height="10" fill="#000" opacity=".15"/>
     <rect x="190" y="130" width="20" height="40" fill="#1c1917" opacity=".8"/>
     <path d="M200 135 h80" stroke="#1c1917" stroke-width="10" stroke-linecap="round" opacity=".8"/>
-    <circle cx="282" cy="150" r="14" fill="#1c1917"/>
+    <circle cx="282" cy="150" r="14" fill="#1c1917"/></g>
 </svg>

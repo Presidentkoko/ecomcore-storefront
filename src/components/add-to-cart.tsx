@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { cartActions, quantityInCart, useCart } from "@/lib/cart-store";
+import { cartActions, openCartDrawer, quantityInCart, useCart } from "@/lib/cart-store";
 import { MAX_QUANTITY_PER_LINE } from "@/lib/pricing";
+import { QuantityStepper } from "./quantity-stepper";
 
 export function AddToCart({
   sku,
@@ -15,7 +16,6 @@ export function AddToCart({
 }) {
   const cart = useCart();
   const [quantity, setQuantity] = useState(1);
-  const [added, setAdded] = useState(false);
 
   const maxStock = Math.min(stock, MAX_QUANTITY_PER_LINE);
   const inCart = quantityInCart(cart, sku);
@@ -24,66 +24,50 @@ export function AddToCart({
   const disabled = soldOut || remaining === 0;
   const qty = Math.min(quantity, Math.max(remaining, 1));
 
-  const label = soldOut
-    ? "Out of stock"
-    : remaining === 0
-      ? "All in cart"
-      : added
-        ? "Added ✓"
-        : "Add to cart";
+  const label = soldOut ? "Sold out" : remaining === 0 ? "All stock in cart" : "Add to cart";
 
   function add() {
     if (disabled) return;
     cartActions.add(sku, compact ? 1 : qty, maxStock);
     setQuantity(1);
-    setAdded(true);
-    window.setTimeout(() => setAdded(false), 1200);
+    openCartDrawer();
   }
 
-  const button = (
-    <button
-      type="button"
-      onClick={add}
-      disabled={disabled}
-      className="h-11 flex-1 rounded-full bg-stone-900 px-5 text-sm font-semibold text-white transition hover:bg-stone-700 disabled:cursor-not-allowed disabled:bg-stone-200 disabled:text-stone-500"
-    >
-      {label}
-    </button>
-  );
-
-  if (compact) return <div className="flex">{button}</div>;
+  if (compact) {
+    return (
+      <button
+        type="button"
+        onClick={add}
+        disabled={disabled}
+        className="h-10 w-full rounded-full border border-ink text-sm font-medium transition hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:border-line disabled:text-muted disabled:hover:bg-transparent"
+      >
+        {label}
+      </button>
+    );
+  }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-3">
       <div className="flex gap-3">
-        <div className="flex h-11 items-center rounded-full border border-stone-300">
-          <button
-            type="button"
-            aria-label="Decrease quantity"
-            className="h-11 w-11 text-lg disabled:text-stone-300"
-            disabled={disabled || qty <= 1}
-            onClick={() => setQuantity(qty - 1)}
-          >
-            −
-          </button>
-          <span className="w-8 text-center tabular-nums" aria-live="polite">
-            {disabled ? 0 : qty}
-          </span>
-          <button
-            type="button"
-            aria-label="Increase quantity"
-            className="h-11 w-11 text-lg disabled:text-stone-300"
-            disabled={disabled || qty >= remaining}
-            onClick={() => setQuantity(qty + 1)}
-          >
-            +
-          </button>
-        </div>
-        {button}
+        <QuantityStepper
+          label="Quantity"
+          value={disabled ? 0 : qty}
+          max={remaining}
+          onChange={setQuantity}
+          disabled={disabled}
+        />
+        <button
+          type="button"
+          onClick={add}
+          disabled={disabled}
+          className="h-12 flex-1 rounded-full bg-ink px-6 text-sm font-medium text-white transition hover:bg-forest disabled:cursor-not-allowed disabled:bg-sand disabled:text-muted"
+        >
+          {label}
+        </button>
       </div>
       {inCart > 0 && (
-        <p className="text-sm text-stone-500">
-          {inCart} in your cart{remaining === 0 && !soldOut ? " (all available stock)" : ""}
+        <p className="text-sm text-muted">
+          {inCart} already in your cart{remaining === 0 && !soldOut ? " (that's all we have)" : ""}.
         </p>
       )}
     </div>

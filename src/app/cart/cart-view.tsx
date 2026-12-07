@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { CheckIcon, LockIcon } from "@/components/icons";
+import { QuantityStepper } from "@/components/quantity-stepper";
 import { cartActions, useCart } from "@/lib/cart-store";
 import { MAX_QUANTITY_PER_LINE, formatPrice, priceCart, type Product } from "@/lib/pricing";
 
@@ -11,6 +13,7 @@ export function CartView({ products }: { products: Product[] }) {
   const priced = priceCart(cart.lines, products, cart.member);
   const [status, setStatus] = useState<"idle" | "loading">("idle");
   const [error, setError] = useState<string | null>(null);
+  const count = priced.lines.reduce((s, l) => s + l.quantity, 0);
 
   async function checkout() {
     setStatus("loading");
@@ -32,9 +35,13 @@ export function CartView({ products }: { products: Product[] }) {
 
   if (cart.lines.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-4 py-16 text-center">
-        <h1 className="text-2xl font-semibold">Your cart is empty</h1>
-        <Link href="/" className="rounded-full bg-stone-900 px-6 py-3 text-sm font-semibold text-white">
+      <div className="mx-auto flex max-w-md flex-col items-center gap-5 px-4 py-24 text-center">
+        <h1 className="font-display text-5xl">Your cart is empty</h1>
+        <p className="text-muted">Find something you like in the collection.</p>
+        <Link
+          href="/#shop"
+          className="rounded-full bg-ink px-6 py-3 text-sm font-medium text-white transition hover:bg-forest"
+        >
           Browse products
         </Link>
       </div>
@@ -42,13 +49,18 @@ export function CartView({ products }: { products: Product[] }) {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Cart</h1>
+    <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-12">
+      <div className="mb-8 flex items-baseline justify-between gap-4">
+        <h1 className="font-display text-5xl tracking-tight">Cart</h1>
+        <Link href="/#shop" className="text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
+          Continue shopping
+        </Link>
+      </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_360px] lg:items-start">
+      <div className="grid gap-8 lg:grid-cols-[1fr_400px] lg:items-start lg:gap-12">
         <div className="flex flex-col gap-4">
           {priced.errors.length > 0 && (
-            <div role="alert" className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+            <div role="alert" className="rounded-2xl border border-clay/30 bg-clay/5 p-4 text-sm text-clay">
               <p className="font-semibold">Some items need your attention:</p>
               <ul className="mt-1 list-disc pl-5">
                 {priced.errors.map((e) => (
@@ -57,7 +69,7 @@ export function CartView({ products }: { products: Product[] }) {
               </ul>
               <button
                 type="button"
-                className="mt-2 font-semibold underline"
+                className="mt-2 font-semibold underline underline-offset-4"
                 onClick={() => {
                   // Keep only the lines that priced cleanly.
                   const valid = new Set(priced.lines.map((l) => l.product.sku));
@@ -69,133 +81,129 @@ export function CartView({ products }: { products: Product[] }) {
             </div>
           )}
 
-          <ul className="divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-white">
-            {priced.lines.map(({ product, quantity, unitPrice, lineTotal }) => {
-              const max = Math.min(product.stock, MAX_QUANTITY_PER_LINE);
-              return (
-                <li key={product.sku} className="flex gap-3 p-3 sm:gap-4 sm:p-4">
+          <div className="hidden grid-cols-[1fr_auto_100px] gap-6 border-b border-line pb-3 text-xs font-medium uppercase tracking-[0.15em] text-muted sm:grid">
+            <span>Product</span>
+            <span>Quantity</span>
+            <span className="text-right">Total</span>
+          </div>
+
+          <ul className="divide-y divide-line">
+            {priced.lines.map(({ product, quantity, unitPrice, lineTotal }) => (
+              <li key={product.sku} className="grid grid-cols-[auto_1fr] gap-4 py-5 sm:grid-cols-[1fr_auto_100px] sm:items-center sm:gap-6">
+                <div className="contents sm:flex sm:items-center sm:gap-4">
                   <Link
                     href={`/products/${product.sku}`}
-                    className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-stone-100 sm:h-24 sm:w-24"
+                    className="relative row-span-2 h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-sand"
                   >
                     <Image src={product.image} alt={product.name} fill sizes="96px" className="object-cover" />
                   </Link>
-                  <div className="flex min-w-0 flex-1 flex-col gap-2">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <Link href={`/products/${product.sku}`} className="font-semibold leading-snug hover:underline">
-                          {product.name}
-                        </Link>
-                        <p className="text-sm text-stone-500">
-                          {formatPrice(unitPrice)} each
-                          {cart.member && (
-                            <span className="ml-1 text-stone-400 line-through">
-                              {formatPrice(product.regularPrice)}
-                            </span>
-                          )}
-                        </p>
-                      </div>
-                      <p className="shrink-0 font-semibold tabular-nums">{formatPrice(lineTotal)}</p>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex h-9 items-center rounded-full border border-stone-300">
-                        <button
-                          type="button"
-                          aria-label={`Decrease quantity of ${product.name}`}
-                          className="h-9 w-9 disabled:text-stone-300"
-                          disabled={quantity <= 1}
-                          onClick={() => cartActions.setQuantity(product.sku, quantity - 1)}
-                        >
-                          −
-                        </button>
-                        <span className="w-7 text-center text-sm tabular-nums">{quantity}</span>
-                        <button
-                          type="button"
-                          aria-label={`Increase quantity of ${product.name}`}
-                          className="h-9 w-9 disabled:text-stone-300"
-                          disabled={quantity >= max}
-                          onClick={() => cartActions.setQuantity(product.sku, quantity + 1)}
-                        >
-                          +
-                        </button>
-                      </div>
-                      <button
-                        type="button"
-                        className="text-sm text-stone-500 underline hover:text-stone-900"
-                        onClick={() => cartActions.remove(product.sku)}
-                      >
-                        Remove
-                      </button>
-                    </div>
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <Link href={`/products/${product.sku}`} className="font-medium leading-snug underline-offset-4 hover:underline">
+                      {product.name}
+                    </Link>
+                    <p className="text-sm text-muted">
+                      <span className={cart.member ? "text-forest" : ""}>{formatPrice(unitPrice)}</span>
+                      {cart.member && <span className="ml-2 line-through">{formatPrice(product.regularPrice)}</span>}
+                    </p>
+                    <p className="text-xs text-muted">SKU {product.sku}</p>
                   </div>
-                </li>
-              );
-            })}
+                </div>
+                <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-center sm:gap-1">
+                  <QuantityStepper
+                    size="sm"
+                    label={`Quantity of ${product.name}`}
+                    value={quantity}
+                    max={Math.min(product.stock, MAX_QUANTITY_PER_LINE)}
+                    onChange={(q) => cartActions.setQuantity(product.sku, q)}
+                  />
+                  <button
+                    type="button"
+                    className="text-xs text-muted underline-offset-4 hover:text-ink hover:underline"
+                    onClick={() => cartActions.remove(product.sku)}
+                  >
+                    Remove
+                  </button>
+                </div>
+                <p className="col-start-2 text-right font-medium tabular-nums sm:col-start-auto">
+                  {formatPrice(lineTotal)}
+                </p>
+              </li>
+            ))}
           </ul>
         </div>
 
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-24">
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-28">
           <label
-            className={`flex cursor-pointer gap-3 rounded-2xl border p-4 transition ${
-              cart.member ? "border-emerald-600 bg-emerald-50" : "border-stone-200 bg-white hover:border-stone-400"
+            className={`flex cursor-pointer gap-4 rounded-3xl border p-5 transition ${
+              cart.member ? "border-forest bg-forest text-white" : "border-line bg-white hover:border-ink/40"
             }`}
           >
             <input
               type="checkbox"
-              className="mt-1 h-5 w-5 shrink-0 accent-emerald-700"
+              className="peer sr-only"
               checked={cart.member}
               onChange={(e) => cartActions.setMember(e.target.checked)}
             />
+            <span
+              aria-hidden
+              className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition peer-focus-visible:ring-2 peer-focus-visible:ring-forest peer-focus-visible:ring-offset-2 ${
+                cart.member ? "border-white bg-white text-forest" : "border-ink/30 bg-white"
+              }`}
+            >
+              {cart.member && <CheckIcon className="h-4 w-4" strokeWidth={2.4} />}
+            </span>
             <span className="flex flex-col gap-1">
-              <span className="font-semibold">Become a member (free)</span>
-              <span className="text-sm text-stone-600">
+              <span className="font-medium">Become a member, it&apos;s free</span>
+              <span className={`text-sm ${cart.member ? "text-white/80" : "text-muted"}`}>
                 {cart.member
-                  ? `You're saving ${formatPrice(priced.memberSavings)} with member prices.`
-                  : `Pay member prices and save ${formatPrice(priced.potentialSavings)} on this order.`}
+                  ? `Member prices applied. You save ${formatPrice(priced.memberSavings)}.`
+                  : `Get member prices and save ${formatPrice(priced.potentialSavings)} on this order.`}
               </span>
             </span>
           </label>
 
-          <div className="flex flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-4">
-            <dl className="flex flex-col gap-2 text-sm">
+          <div className="flex flex-col gap-5 rounded-3xl border border-line bg-white p-6">
+            <h2 className="font-display text-2xl">Order summary</h2>
+            <dl className="flex flex-col gap-3 text-sm">
+              <div className="flex justify-between">
+                <dt className="text-muted">
+                  Subtotal ({count} {count === 1 ? "item" : "items"})
+                </dt>
+                <dd className="tabular-nums">{formatPrice(priced.subtotal + priced.memberSavings)}</dd>
+              </div>
               {cart.member && (
-                <>
-                  <div className="flex justify-between text-stone-500">
-                    <dt>Regular price</dt>
-                    <dd className="tabular-nums">{formatPrice(priced.subtotal + priced.memberSavings)}</dd>
-                  </div>
-                  <div className="flex justify-between text-emerald-700">
-                    <dt>Member discount</dt>
-                    <dd className="tabular-nums">−{formatPrice(priced.memberSavings)}</dd>
-                  </div>
-                </>
+                <div className="flex justify-between text-forest">
+                  <dt>Member discount</dt>
+                  <dd className="tabular-nums">−{formatPrice(priced.memberSavings)}</dd>
+                </div>
               )}
-              <div className="flex justify-between text-stone-500">
-                <dt>Shipping</dt>
+              <div className="flex justify-between">
+                <dt className="text-muted">Shipping</dt>
                 <dd>Free</dd>
               </div>
-              <div className="flex justify-between border-t border-stone-200 pt-2 text-base font-semibold">
-                <dt>Total</dt>
-                <dd className="tabular-nums">{formatPrice(priced.subtotal)}</dd>
+              <div className="flex items-baseline justify-between border-t border-line pt-4">
+                <dt className="font-medium">Total</dt>
+                <dd className="text-2xl font-semibold tabular-nums">{formatPrice(priced.subtotal)}</dd>
               </div>
-              <p className="text-xs text-stone-500">Prices in DKK.</p>
             </dl>
 
             <button
               type="button"
               onClick={checkout}
               disabled={status === "loading" || priced.lines.length === 0 || priced.errors.length > 0}
-              className="h-12 rounded-full bg-stone-900 text-sm font-semibold text-white transition hover:bg-stone-700 disabled:cursor-not-allowed disabled:bg-stone-300"
+              className="flex h-13 items-center justify-center gap-2 rounded-full bg-ink text-sm font-medium text-white transition hover:bg-forest disabled:cursor-not-allowed disabled:bg-sand disabled:text-muted"
             >
-              {status === "loading" ? "Redirecting to Stripe…" : "Checkout"}
+              <LockIcon className="h-4 w-4" />
+              {status === "loading" ? "Redirecting to Stripe…" : "Checkout securely"}
             </button>
             {error && (
-              <p role="alert" className="text-sm text-red-700">
+              <p role="alert" className="rounded-xl bg-clay/5 px-3 py-2 text-sm text-clay">
                 {error}
               </p>
             )}
-            <p className="text-xs text-stone-500">
-              Stripe test mode: pay with card 4242 4242 4242 4242, any future date and any CVC.
+            <p className="text-center text-xs leading-relaxed text-muted">
+              Stripe test mode. Use card <span className="font-mono">4242 4242 4242 4242</span>, any future date and
+              any CVC.
             </p>
           </div>
         </aside>

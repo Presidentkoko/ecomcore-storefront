@@ -2,8 +2,49 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+}
+
+@theme {
+  --color-cream: #f6f3ee;
+  --color-sand: #ebe5da;
+  --color-ink: #1b1a17;
+  --color-muted: #6f6a61;
+  --color-line: #e2dcd1;
+  --color-forest: #1f4d3a;
+  --color-forest-soft: #e4ede7;
+  --color-clay: #a4532d;
 }
 
 body {
   font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-forest);
+  color: white;
+}
+
+dialog::backdrop {
+  background: rgb(27 26 23 / 0.4);
+  backdrop-filter: blur(2px);
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.drawer[open] {
+  animation: drawer-in 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer[open] {
+    animation: none;
+  }
 }

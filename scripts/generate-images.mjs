@@ -55,24 +55,34 @@ const shapes = {
 };
 
 const products = [
-  ["nk-bean-001", "bag", "#a16207", "#fef3c7"],
-  ["nk-bean-002", "bag", "#be123c", "#ffe4e6"],
-  ["nk-bean-003", "bag", "#4d7c0f", "#ecfccb"],
-  ["nk-mug-001", "mug", "#1d4ed8", "#dbeafe"],
-  ["nk-mug-002", "glasses", "#78350f", "#fae8ff"],
-  ["nk-brew-001", "dripper", "#f5f5f4", "#ccfbf1"],
-  ["nk-brew-002", "filters", "#d6b98c", "#fef9c3"],
-  ["nk-brew-003", "kettle", "#a8a29e", "#e0e7ff"],
-  ["nk-grind-001", "grinder", "#44403c", "#ffedd5"],
-  ["nk-brew-004", "press", "#7c2d12", "#e0f2fe"],
+  ["nk-bean-001", "bag", "#8a5a2b", "#efe4d2"],
+  ["nk-bean-002", "bag", "#9b3b2f", "#f1e2dc"],
+  ["nk-bean-003", "bag", "#56704a", "#e5eadc"],
+  ["nk-mug-001", "mug", "#2f5d7c", "#dfe7ea"],
+  ["nk-mug-002", "glasses", "#6b3f22", "#ece6df"],
+  ["nk-brew-001", "dripper", "#f7f4ee", "#d9e4dc"],
+  ["nk-brew-002", "filters", "#cfb48a", "#f0eadc"],
+  ["nk-brew-003", "kettle", "#9c968d", "#e3e3dd"],
+  ["nk-grind-001", "grinder", "#3b3732", "#eee3d6"],
+  ["nk-brew-004", "press", "#6e3418", "#e4e8e6"],
 ];
 
 mkdirSync("public/products", { recursive: true });
 for (const [file, shape, color, bg] of products) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".12"/>
+    </filter>
+  </defs>
   <rect width="400" height="400" fill="${bg}"/>
-  <ellipse cx="200" cy="345" rx="120" ry="14" fill="#000" opacity=".08"/>
-  ${shapes[shape](color)}
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="345" rx="110" ry="10" fill="#000" opacity=".07"/>
+  <g filter="url(#shadow)">${shapes[shape](color)}</g>
 </svg>
 `;
   writeFileSync(`public/products/${file}.svg`, svg);

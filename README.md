@@ -15,6 +15,7 @@ A small webshop built with **Next.js 16 (App Router), TypeScript, Tailwind CSS 4
 | Products with zero stock can't be added (and quantities can't go above stock) | `src/components/add-to-cart.tsx`, enforced again on the server in `src/lib/pricing.ts` |
 | Stripe Checkout in test mode | `src/app/api/checkout/route.ts`, `src/app/checkout/success/page.tsx` |
 | Responsive, works on phones | 2-column grid on phones, stacked cart summary, 44px tap targets |
+| Extras | Category filter, slide-over cart drawer (native `<dialog>`: focus trap and Escape for free), related products |
 
 ## Run locally
 

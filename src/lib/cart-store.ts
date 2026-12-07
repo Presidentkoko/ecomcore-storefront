@@ -100,3 +100,9 @@ export const cartActions = {
     setState({ ...getSnapshot(), lines: [] });
   },
 };
+
+export const CART_OPEN_EVENT = "cart:open";
+
+export function openCartDrawer() {
+  window.dispatchEvent(new Event(CART_OPEN_EVENT));
+}
