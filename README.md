@@ -2,7 +2,7 @@
 
 A small webshop built with **Next.js 16 (App Router), TypeScript, Tailwind CSS 4 and Stripe Checkout (test mode)**.
 
-**Live demo:** _add Vercel URL here_
+**Live demo:** https://ecomcore-storefront.vercel.app
 **Written part:** [SHOPIFY-SYNC.md](SHOPIFY-SYNC.md) (how I'd sync products, prices and stock into Shopify)
 
 ## Features
