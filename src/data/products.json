@@ -1,0 +1,102 @@
+[
+  {
+    "sku": "NK-BEAN-001",
+    "name": "Copenhagen Morning Blend",
+    "category": "Coffee",
+    "description": "A balanced medium roast with notes of milk chocolate, hazelnut and red apple. Our everyday blend, roasted weekly. 500 g whole beans.",
+    "image": "/products/nk-bean-001.svg",
+    "regularPrice": 12900,
+    "memberPrice": 10900,
+    "stock": 24
+  },
+  {
+    "sku": "NK-BEAN-002",
+    "name": "Ethiopia Yirgacheffe",
+    "category": "Coffee",
+    "description": "Washed single origin from the Gedeo zone. Bright and floral with jasmine, bergamot and lemon. Light roast, 250 g whole beans.",
+    "image": "/products/nk-bean-002.svg",
+    "regularPrice": 9900,
+    "memberPrice": 8400,
+    "stock": 12
+  },
+  {
+    "sku": "NK-BEAN-003",
+    "name": "Swiss Water Decaf",
+    "category": "Coffee",
+    "description": "Chemical-free decaffeinated Colombian coffee. Caramel, cocoa and a soft finish. 250 g whole beans.",
+    "image": "/products/nk-bean-003.svg",
+    "regularPrice": 8900,
+    "memberPrice": 7500,
+    "stock": 0
+  },
+  {
+    "sku": "NK-MUG-001",
+    "name": "Stoneware Mug, Fjord Blue",
+    "category": "Cups",
+    "description": "Hand-glazed stoneware mug, 300 ml. Dishwasher and microwave safe. Every glaze is slightly different.",
+    "image": "/products/nk-mug-001.svg",
+    "regularPrice": 14900,
+    "memberPrice": 11900,
+    "stock": 30
+  },
+  {
+    "sku": "NK-MUG-002",
+    "name": "Double-Wall Glass Cups (2-pack)",
+    "category": "Cups",
+    "description": "Borosilicate double-wall glasses, 250 ml. Keep coffee hot and hands cool. Set of two.",
+    "image": "/products/nk-mug-002.svg",
+    "regularPrice": 19900,
+    "memberPrice": 16900,
+    "stock": 3
+  },
+  {
+    "sku": "NK-BREW-001",
+    "name": "Ceramic Pour-Over Dripper",
+    "category": "Brewing",
+    "description": "Cone dripper for 1 to 4 cups with spiral ribs for an even extraction. Fits size 02 filters.",
+    "image": "/products/nk-brew-001.svg",
+    "regularPrice": 24900,
+    "memberPrice": 20900,
+    "stock": 15
+  },
+  {
+    "sku": "NK-BREW-002",
+    "name": "Paper Filters, Size 02 (100)",
+    "category": "Brewing",
+    "description": "Unbleached, oxygen-whitened paper filters for size 02 cone drippers. Pack of 100.",
+    "image": "/products/nk-brew-002.svg",
+    "regularPrice": 4900,
+    "memberPrice": 3900,
+    "stock": 80
+  },
+  {
+    "sku": "NK-BREW-003",
+    "name": "Gooseneck Kettle 1 L",
+    "category": "Brewing",
+    "description": "Stainless steel stovetop kettle with a precision spout and built-in thermometer. Works on induction.",
+    "image": "/products/nk-brew-003.svg",
+    "regularPrice": 59900,
+    "memberPrice": 49900,
+    "stock": 0
+  },
+  {
+    "sku": "NK-GRIND-001",
+    "name": "Conical Burr Hand Grinder",
+    "category": "Grinders",
+    "description": "Stainless steel conical burrs with 40 click settings, from espresso to French press. Holds 25 g.",
+    "image": "/products/nk-grind-001.svg",
+    "regularPrice": 44900,
+    "memberPrice": 37900,
+    "stock": 7
+  },
+  {
+    "sku": "NK-BREW-004",
+    "name": "French Press 1 L",
+    "category": "Brewing",
+    "description": "Borosilicate glass carafe in a brushed steel frame with a four-layer mesh filter. Makes 8 cups.",
+    "image": "/products/nk-brew-004.svg",
+    "regularPrice": 32900,
+    "memberPrice": 27900,
+    "stock": 9
+  }
+]
